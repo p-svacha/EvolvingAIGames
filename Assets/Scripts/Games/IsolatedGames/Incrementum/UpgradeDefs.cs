@@ -250,7 +250,7 @@ namespace Incrementum
                 },
                 ResourceGenerationModifiers = new Dictionary<ResourceDef, int>()
                 {
-                    { ResourceDefOf.Gold, 4 },
+                    { ResourceDefOf.Gold, 5 },
                 }
             },
 
@@ -300,7 +300,7 @@ namespace Incrementum
                 {
                     { ResourceDefOf.Gold, 300 },
                     { ResourceDefOf.Wood, 200 },
-                    { ResourceDefOf.Stone, 200 },
+                    { ResourceDefOf.Stone, 140 },
                 },
                 RequirementDefNames = new List<string>()
                 {
