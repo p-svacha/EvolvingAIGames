@@ -5,6 +5,12 @@ EditorUserSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 4
   m_ConfigSettings:
+    QuickInstaller_com.unity.purchasing_installRecorded:
+      value: 2550581500
+      flags: 0
+    QuickInstaller_com.unity.services.levelplay_installRecorded:
+      value: 2550581500
+      flags: 0
     RecentlyUsedSceneGuid-0:
       value: 5450570255035c5f595e547112265e44404e4c7a747b70607e2c4a35e6b16069
       flags: 0
@@ -19,6 +25,9 @@ EditorUserSettings:
       flags: 0
     RecentlyUsedSceneGuid-4:
       value: 5357005007035b0b5c585575472609441215402e7b2e72667d7e4e37bbe36c6a
+      flags: 0
+    RecentlyUsedSceneGuid-5:
+      value: 5206055607530f0a0c085d2744770b441741197e782a71612e2f1e35b1e36c3a
       flags: 0
     RecentlyUsedScenePath-0:
       value: 22424703114646680e0b0227036c58151818152f13382a31342e0f3cf7ee3076f7e93ffdfe
@@ -49,4 +58,6 @@ EditorUserSettings:
   m_VCHierarchyOverlayIcons: 1
   m_VCOtherOverlayIcons: 1
   m_VCAllowAsyncUpdate: 1
+  m_VCScanLocalPackagesOnConnect: 1
   m_ArtifactGarbageCollection: 1
+  m_CompressAssetsOnImport: 1

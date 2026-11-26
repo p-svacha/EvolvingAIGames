@@ -1,5 +1,198 @@
 ﻿=== SOURCE DEF LISTS ===
 
+--- AbilityDefs.cs ---
+        public static List<AbilityDef> Defs => new List<AbilityDef>()
+        {
+            // --------------- Champion abilities ---------------
+
+            new AbilityDef()
+            {
+                DefName = "Rally",
+                Label = "rally",
+                Description = "Heals all allies, including self, for {Heal} HP. Cooldown {Cooldown}.",
+                Kind = AbilityKind.Active,
+                Trigger = AbilityTrigger.Cooldown,
+                Target = AbilityTargetType.AllAllies,
+                Effects = new List<AbilityEffect>()
+                {
+                    new HealEffect() { AmountKey = "Heal" },
+                },
+                Tunables = new Dictionary<string, Tunable>()
+                {
+                    { AbilityTunables.Cooldown, new Tunable(20, 1, 50, 1, BetterWhen.Lower) },
+                    { "Heal", new Tunable(10, 1, 100, 1, BetterWhen.Higher) },
+                },
+                UiColor = new Color(0.35f, 0.85f, 0.4f),
+            },
+
+            new AbilityDef()
+            {
+                DefName = "Spikes",
+                Label = "spikes",
+                Description = "Each basic attack hit received deals {Damage} true damage back to the attacker.",
+                Kind = AbilityKind.Passive,
+                Trigger = AbilityTrigger.OnBasicHitReceived,
+                Target = AbilityTargetType.TriggerSource,
+                Effects = new List<AbilityEffect>()
+                {
+                    new DamageEffect() { AmountKey = "Damage", TrueDamage = true },
+                },
+                Tunables = new Dictionary<string, Tunable>()
+                {
+                    { "Damage", new Tunable(1, 1, 10, 1, BetterWhen.Higher) },
+                },
+                ShowTriggerPopup = false,
+                UiColor = new Color(0.75f, 0.75f, 0.8f),
+            },
+
+            new AbilityDef()
+            {
+                DefName = "Flurry",
+                Label = "flurry",
+                Description = "Every {N}th basic attack hits twice (two separate damage instances, each reduced by armor).",
+                Kind = AbilityKind.Passive,
+                Trigger = AbilityTrigger.OnBasicAttack,
+                Condition = new EveryNthBasicAttackCondition() { NKey = "N" },
+                Target = AbilityTargetType.TriggerTarget,
+                Effects = new List<AbilityEffect>()
+                {
+                    new ExtraBasicHitEffect(),
+                },
+                Tunables = new Dictionary<string, Tunable>()
+                {
+                    { "N", new Tunable(4, 2, 10, 1, BetterWhen.Lower) },
+                },
+                UiColor = new Color(1f, 0.85f, 0.3f),
+            },
+
+            new AbilityDef()
+            {
+                DefName = "Shatter",
+                Label = "shatter",
+                Description = "Each basic attack permanently reduces the target's armor by {Amount} (min 0).",
+                Kind = AbilityKind.Passive,
+                Trigger = AbilityTrigger.OnBasicAttack,
+                Target = AbilityTargetType.TriggerTarget,
+                Effects = new List<AbilityEffect>()
+                {
+                    new StatChangeEffect() { Stat = ChampionStat.Armor, AmountKey = "Amount", Sign = -1 },
+                },
+                Tunables = new Dictionary<string, Tunable>()
+                {
+                    { "Amount", new Tunable(1, 1, 5, 1, BetterWhen.Higher) },
+                },
+                ShowTriggerPopup = false,
+                UiColor = new Color(0.95f, 0.5f, 0.2f),
+            },
+        };
+
+--- ChampionDefs.cs ---
+        public static List<ChampionDef> Defs => new List<ChampionDef>()
+        {
+            new ChampionDef()
+            {
+                DefName = "Colossus",
+                Label = "colossus",
+                Archetype = "HP tank",
+                Description = "A huge pile of health. The reliable tank without a hard counter.",
+                BaseHp = 400,
+                BasePower = 8,
+                BaseArmor = 0,
+                BaseAttackCooldown = 5,
+                AbilityDefNames = new List<string>() { "Rally" },
+                UiColor = new Color(0.30f, 0.65f, 0.35f),
+            },
+
+            new ChampionDef()
+            {
+                DefName = "Bastion",
+                Label = "bastion",
+                Archetype = "Armor tank",
+                Description = "Heavily armored. Shuts down rapid attackers, but crumbles against heavy hitters.",
+                BaseHp = 200,
+                BasePower = 9,
+                BaseArmor = 6,
+                BaseAttackCooldown = 5,
+                AbilityDefNames = new List<string>() { "Spikes" },
+                UiColor = new Color(0.55f, 0.58f, 0.68f),
+            },
+
+            new ChampionDef()
+            {
+                DefName = "Needle",
+                Label = "needle",
+                Archetype = "Rapid attacker",
+                Description = "Many small hits. Shreds high-HP targets without armor.",
+                BaseHp = 150,
+                BasePower = 9,
+                BaseArmor = 1,
+                BaseAttackCooldown = 2,
+                AbilityDefNames = new List<string>() { "Flurry" },
+                UiColor = new Color(0.90f, 0.75f, 0.20f),
+            },
+
+            new ChampionDef()
+            {
+                DefName = "Maul",
+                Label = "maul",
+                Archetype = "Heavy hitter",
+                Description = "Few, huge hits. Cracks open armored targets.",
+                BaseHp = 170,
+                BasePower = 28,
+                BaseArmor = 2,
+                BaseAttackCooldown = 7,
+                AbilityDefNames = new List<string>() { "Shatter" },
+                UiColor = new Color(0.80f, 0.35f, 0.25f),
+            },
+        };
+
+--- MapDefs.cs ---
+        public static List<MapDef> Defs => new List<MapDef>()
+        {
+            // Both enemies hit S2 first. S2 is the tank slot, S1 is the safe backline slot.
+            new MapDef()
+            {
+                DefName = "Focus",
+                Label = "focus",
+                Description = "Both enemies hit the front slot (2) first. Slot 2 is the tank slot, slot 1 the safe backline.",
+                NexusHp = 200,
+                Slots = new List<MapSlotDef>()
+                {
+                    new MapSlotDef() { Id = "S1", Path = new List<string>() { "S2", "S1" }, DisplayX = 0.19f, DisplayY = 0.30f },
+                    new MapSlotDef() { Id = "S2", Path = new List<string>() { "S2", "S1" }, DisplayX = 0.38f, DisplayY = 0.62f },
+                }
+            },
+
+            // Two 1v1 lanes. The winner of each lane crosses into the other.
+            new MapDef()
+            {
+                DefName = "Duels",
+                Label = "duels",
+                Description = "Two 1v1 lanes (1 vs 1, 2 vs 2). The winner of each lane crosses into the other.",
+                NexusHp = 200,
+                Slots = new List<MapSlotDef>()
+                {
+                    new MapSlotDef() { Id = "S1", Path = new List<string>() { "S1", "S2" }, DisplayX = 0.33f, DisplayY = 0.25f },
+                    new MapSlotDef() { Id = "S2", Path = new List<string>() { "S2", "S1" }, DisplayX = 0.33f, DisplayY = 0.75f },
+                }
+            },
+
+            // S2 takes two attackers (front). S3 is an isolated side duel whose winner flanks the enemy backline (S1).
+            new MapDef()
+            {
+                DefName = "Flank",
+                Label = "flank",
+                Description = "Slot 2 takes two attackers (front). 3 vs 3 is an isolated side duel whose winner flanks the enemy backline (slot 1).",
+                NexusHp = 200,
+                Slots = new List<MapSlotDef>()
+                {
+                    new MapSlotDef() { Id = "S1", Path = new List<string>() { "S2", "S1" }, DisplayX = 0.19f, DisplayY = 0.40f },
+                    new MapSlotDef() { Id = "S2", Path = new List<string>() { "S2", "S1" }, DisplayX = 0.38f, DisplayY = 0.20f },
+                    new MapSlotDef() { Id = "S3", Path = new List<string>() { "S3", "S1" }, DisplayX = 0.38f, DisplayY = 0.80f },
+                }
+            },
+        };
+
 --- ResourceDefs.cs ---
         public static List<ResourceDef> Defs => new List<ResourceDef>()
         {
@@ -299,7 +492,7 @@
                 },
                 ResourceGenerationModifiers = new Dictionary<ResourceDef, int>()
                 {
-                    { ResourceDefOf.Gold, 4 },
+                    { ResourceDefOf.Gold, 5 },
                 }
             },
 
@@ -349,7 +542,7 @@
                 {
                     { ResourceDefOf.Gold, 300 },
                     { ResourceDefOf.Wood, 200 },
-                    { ResourceDefOf.Stone, 200 },
+                    { ResourceDefOf.Stone, 140 },
                 },
                 RequirementDefNames = new List<string>()
                 {
